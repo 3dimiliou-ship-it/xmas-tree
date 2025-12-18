@@ -139,6 +139,38 @@
       )
     )
   );
+
+  def glowing_text(text, x, y, spacing=14):
+    """
+    Γράφει κείμενο με 'λαμπάκια':
+    κάθε γράμμα = σειρά από κουκίδες που αποθηκεύονται για blink
+    """
+    t.penup()
+    t.goto(x, y)
+    t.setheading(0)
+
+    for ch in text:
+        if ch == " ":
+            t.forward(spacing * 2)
+            continue
+
+        # σχεδίαση γράμματος ως κουκίδες
+        t.write(ch, align="center", font=("Arial", 18, "bold"))
+
+        # γύρω από το γράμμα βάζουμε λαμπάκια
+        cx, cy = t.position()
+        for i in range(8):
+            lx = cx + random.uniform(-8, 8)
+            ly = cy + random.uniform(-8, 8)
+            color = random.choice(LIGHT_COLORS)
+            lights.append((lx, ly, color))
+
+            t.goto(lx, ly)
+            t.color(color)
+            t.dot(LIGHT_SIZE)
+
+        t.forward(spacing)
+
 })();
 </script>
 </body>
